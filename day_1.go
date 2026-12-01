@@ -120,3 +120,42 @@ func day1Solution(input []int) int { // part1 btw
 
 	return first.id * second.id * third.id
 }
+
+func day1_least_three(input []int) int {
+	counts := make(map[int]int)
+	for i := 0; i < len(input); i++ {
+		counts[input[i]]++
+	}
+
+	type candidate struct {
+		id    int
+		count int
+	}
+
+	comesBefore := func(a, b candidate) bool {
+		if b.count == 0 {
+			return true
+		}
+		if a.count == b.count {
+			return a.id < b.id
+		}
+		return a.count < b.count
+	}
+
+	var first, second, third candidate
+
+	for id, count := range counts {
+		current := candidate{id: id, count: count}
+
+		switch {
+		case comesBefore(current, first):
+			first, second, third = current, first, second
+		case comesBefore(current, second):
+			second, third = current, second
+		case comesBefore(current, third):
+			third = current
+		}
+	}
+	//fmt.Println(first.id, second.id, third.id)
+	return first.id * second.id * third.id
+}
