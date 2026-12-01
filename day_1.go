@@ -121,7 +121,7 @@ func day1Solution(input []int) int { // part1 btw
 	return first.id * second.id * third.id
 }
 
-func day1_least_three(input []int) int {
+func day1LeastThree(input []int) int {
 	counts := make(map[int]int)
 	for i := 0; i < len(input); i++ {
 		counts[input[i]]++
